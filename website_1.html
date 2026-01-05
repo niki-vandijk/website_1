@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Liquid Glass Portfolio</title>
+
+  <!-- ================== CSS ================== -->
+  <style>
+    html, body {
+      margin: 0;
+      font-family: "Bodoni MT", "Didot", serif;
+      background: linear-gradient(135deg, #fff0f6, #fde6ef);
+      color: #d16c9c;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h1, h2, h3 {
+      font-weight: 400;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Buttons */
+    .button {
+      padding: 14px 36px;
+      border-radius: 40px;
+      border: 1px solid rgba(209,108,156,.5);
+      backdrop-filter: blur(20px);
+      background: rgba(255,255,255,.25);
+      width: fit-content;
+      margin-top: 40px;
+      transition: .3s ease;
+    }
+
+    .button:hover {
+      background: rgba(209,108,156,.25);
+      color: white;
+    }
+
+    /* Home */
+    #home {
+      text-align: center;
+    }
+
+    /* Projects grid */
+    #projects .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .project-card {
+      border-radius: 24px;
+      padding: 20px;
+      background: rgba(255,255,255,.35);
+      backdrop-filter: blur(25px);
+      box-shadow: 0 20px 40px rgba(209,108,156,.2);
+      transition: transform .25s ease;
+      cursor: pointer;
+    }
+
+    .project-card h3 {
+      margin: 0;
+    }
+
+    .thumb {
+      height: 160px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      background: linear-gradient(120deg, rgba(255,255,255,.6), rgba(209,108,156,.4));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.6) 50%, transparent 70%);
+      animation: shimmer 3s infinite;
+    }
+
+    .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 18px;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Detail overlay */
+    #detail {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #fff0f6, #fde6ef);
+      z-index: 10;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      display: none;
+    }
+
+    #detail section {
+      scroll-snap-align: start;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .hero {
+      height: 420px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(255,255,255,.5), rgba(209,108,156,.4));
+      backdrop-filter: blur(40px);
+      box-shadow: 0 40px 80px rgba(209,108,156,.3);
+    }
+
+    .back {
+      margin: 80px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================== HOME ================== -->
+  <section id="home">
+    <h1>Mijn Portfolio</h1>
+    <a href="#projects" class="button">Bekijk mijn werk</a>
+  </section>
+
+  <!-- ================== PROJECTS ================== -->
+  <section id="projects">
+    <h2>Projecten</h2>
+    <div class="projects">
+      <div class="project-card" onclick="openProject(1)">
+        <div class="thumb"></div>
+        <h3>Project 1</h3>
+      </div>
+      <div class="project-card" onclick="openProject(2)">
+        <div class="thumb"></div>
+        <h3>Project 2</h3>
+      </div>
+      <div class="project-card" onclick="openProject(3)">
+        <div class="thumb"></div>
+        <h3>Project 3</h3>
+      </div>
+      <div class="project-card" onclick="openProject(4)">
+        <div class="thumb"></div>
+        <h3>Project 4</h3>
+      </div>
+      <div class="project-card" onclick="openProject(5)">
+        <div class="thumb"></div>
+        <h3>Project 5</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================== DETAIL ================== -->
+  <div id="detail">
+    <section class="parallax">
+      <h1 id="detailTitle"></h1>
+      <div class="hero"></div>
+    </section>
+
+    <section class="parallax">
+      <h2>Concept</h2>
+      <p>Dit project is individueel gemaakt en focust op design en interactie.</p>
+    </section>
+
+    <section class="parallax">
+      <h2>Uitwerking</h2>
+      <p>Hier leg je uit hoe je het project technisch en visueel hebt uitgewerkt.</p>
+    </section>
+
+    <a class="button back" onclick="closeProject()">Terug naar projecten</a>
+  </div>
+
+  <!-- ================== JS ================== -->
+  <script>
+    /* Cursor reactive cards */
+    document.addEventListener("mousemove", e => {
+      document.querySelectorAll('.project-card').forEach(card => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) / 25;
+        const y = (e.clientY - r.top - r.height / 2) / 25;
+        card.style.transform = `rotateX(${-y}deg) rotateY(${x}deg)`;
+      });
+    });
+
+    /* Parallax scroll */
+    window.addEventListener("scroll", () => {
+      document.querySelectorAll('.parallax').forEach(el => {
+        el.style.transform = `translateY(${window.scrollY * 0.15}px)`;
+      });
+    });
+
+    /* Project open/close */
+    function openProject(n) {
+      document.getElementById('detailTitle').innerText = 'Project ' + n;
+      document.getElementById('detail').style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProject() {
+      document.getElementById('detail').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+  </script>
+
+</body>
+</html>
